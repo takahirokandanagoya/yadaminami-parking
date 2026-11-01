@@ -99,6 +99,25 @@ header .wrap {
   .nav::-webkit-scrollbar { display: none; }
   .nav a { font-size: 13px; padding: 4px 10px; }
 }
+/* スマホでは横スクロールをやめ、3列×2行で全項目を表示する */
+@media (max-width: 600px) {
+  .nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    margin: 0 -8px;
+    padding: 4px 0 8px;
+    width: calc(100% + 16px);
+    overflow: visible;
+  }
+  .nav a {
+    text-align: center;
+    font-size: 12px;
+    padding: 5px 2px;
+    background: var(--bg-soft);
+    border-radius: 6px;
+  }
+}
 @media (max-width: 420px) {
   .logo-text { font-size: 15px; }
   .header-login { display: none; }
@@ -106,6 +125,7 @@ header .wrap {
 /* 固定ヘッダーに見出しが隠れないように */
 [id] { scroll-margin-top: 80px; }
 @media (max-width: 1100px) { [id] { scroll-margin-top: 110px; } }
+@media (max-width: 600px) { [id] { scroll-margin-top: 140px; } }
 .logo {
   display: flex;
   align-items: center;
@@ -616,8 +636,14 @@ footer a { color: #fff; }
 .faq-tabs a:hover { background: #d6e3fb; }
 .faq-tabs a.is-active { background: var(--blue); color: #fff; }
 @media (max-width: 600px) {
-  .faq-tabs-inner { justify-content: flex-start; padding: 8px 16px; gap: 6px; }
-  .faq-tabs a { font-size: 13px; padding: 5px 12px; }
+  /* 4つのタブを等幅で1行に収め、見切れないようにする */
+  .faq-tabs-inner {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 8px 12px;
+  }
+  .faq-tabs a { font-size: 12px; padding: 6px 2px; text-align: center; }
 }
 /* タブに隠れない位置までスクロールさせる */
 .faq-section {
