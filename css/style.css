@@ -3,7 +3,7 @@
   --bg-soft: #f4f7fc;
   --border: #e3e9f3;
   --text: #1b2433;
-  --muted: #5d6b82;
+  --muted: #4e5b70;
   --blue: #1f5fd6;
   --blue-dark: #174bad;
   --blue-soft: #e9f0fd;
@@ -85,8 +85,12 @@ header .wrap {
   transition: background .2s;
 }
 .header-reserve:hover { background: var(--orange-dark); }
-/* 狭い画面ではナビを2段目に横スクロールで表示 */
-@media (max-width: 1100px) {
+/* メニュー内の「会員登録 / ログイン」と☰ボタンはスマホのみ */
+.nav .nav-login { display: none; }
+.menu-btn { display: none; }
+
+/* タブレット幅ではナビを2段目に横スクロールで表示 */
+@media (min-width: 769px) and (max-width: 1100px) {
   header .wrap { flex-wrap: wrap; height: auto; padding-top: 10px; }
   .nav {
     order: 3;
@@ -99,33 +103,94 @@ header .wrap {
   .nav::-webkit-scrollbar { display: none; }
   .nav a { font-size: 13px; padding: 4px 10px; }
 }
-/* スマホでは横スクロールをやめ、3列×2行で全項目を表示する */
-@media (max-width: 600px) {
-  .nav {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 4px;
-    margin: 0 -8px;
-    padding: 4px 0 8px;
-    width: calc(100% + 16px);
-    overflow: visible;
+
+/* スマホ：ヘッダーは1段（ロゴ・Web予約・☰）だけにし、メニューは☰で開く */
+@media (max-width: 768px) {
+  header .wrap { height: 60px; gap: 8px; padding: 0 12px 0 16px; }
+  .logo { gap: 8px; }
+  .header-login { display: none; }
+  .header-reserve { font-size: 14px; padding: 9px 16px; }
+  .menu-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
   }
+  .menu-bars,
+  .menu-bars::before,
+  .menu-bars::after {
+    display: block;
+    width: 22px;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+    transition: transform .2s, background .2s;
+  }
+  .menu-bars { position: relative; margin: 6px 0 7px; }
+  .menu-bars::before,
+  .menu-bars::after { content: ""; position: absolute; left: 0; }
+  .menu-bars::before { top: -7px; }
+  .menu-bars::after { top: 7px; }
+  .menu-open .menu-bars { background: transparent; }
+  .menu-open .menu-bars::before { transform: translateY(7px) rotate(45deg); }
+  .menu-open .menu-bars::after { transform: translateY(-7px) rotate(-45deg); }
+  .menu-label { font-size: 10px; font-weight: 700; line-height: 1; }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 4px 20px 16px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 12px 24px rgba(20, 40, 80, .12);
+    max-height: calc(100vh - 60px);
+    overflow-y: auto;
+  }
+  .menu-open .nav { display: flex; }
   .nav a {
+    font-size: 16px;
+    padding: 14px 4px;
+    border-radius: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav a:hover { background: none; }
+  .nav .nav-login {
+    display: block;
+    margin-top: 16px;
+    padding: 12px;
     text-align: center;
-    font-size: 12px;
-    padding: 5px 2px;
-    background: var(--bg-soft);
-    border-radius: 6px;
+    border: 1px solid var(--blue);
+    border-radius: 999px;
+    color: var(--blue);
+    font-weight: 700;
   }
 }
-@media (max-width: 420px) {
-  .logo-text { font-size: 15px; }
-  .header-login { display: none; }
+@media (max-width: 380px) {
+  .logo-text { font-size: 15px; letter-spacing: 0; }
+  .logo-mark { width: 28px; height: 28px; }
+  .header-reserve { padding: 8px 12px; }
 }
 /* 固定ヘッダーに見出しが隠れないように */
 [id] { scroll-margin-top: 80px; }
 @media (max-width: 1100px) { [id] { scroll-margin-top: 110px; } }
-@media (max-width: 600px) { [id] { scroll-margin-top: 140px; } }
+@media (max-width: 768px) { [id] { scroll-margin-top: 72px; } }
 .logo {
   display: flex;
   align-items: center;
@@ -233,10 +298,11 @@ header .wrap {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
-  padding: 3px 12px;
-  border-radius: 999px;
+  padding: 4px 14px;
+  border-radius: 14px;
+  text-wrap: balance;
   background: rgba(255, 255, 255, .18);
 }
 .hero-photo {
@@ -336,29 +402,8 @@ section { padding: 32px 0; }
   margin: 0 0 8px;
   font-size: 19px;
 }
-.card p { margin: 0; color: var(--muted); }
+.card p { margin: 0; color: var(--muted); text-wrap: pretty; }
 .card .btn { margin-top: 20px; }
-
-/* booking options */
-.options {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 16px;
-}
-.options .card { margin: 0; display: flex; flex-direction: column; align-items: center; }
-.options .card p { flex: 1; }
-.options .icon {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  margin-bottom: 14px;
-  border-radius: 14px;
-  background: var(--blue-soft);
-  color: var(--blue);
-}
-.options .card.highlight { border: 2px solid var(--orange); }
-.options .card.highlight .icon { background: var(--orange-soft); color: var(--orange); }
 
 /* steps */
 .steps { display: grid; gap: 16px; }
@@ -383,43 +428,64 @@ section { padding: 32px 0; }
   margin: -4px 0;
 }
 .step strong { color: var(--text); }
-.step-photo {
-  margin: 20px auto 0;
-  max-width: 320px;
-  border-radius: 12px;
-  overflow: hidden;
-}
-.step-photo figcaption {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 6px;
-}
 
-/* reservation iframe */
-.reserve-card { padding: 28px 12px 16px; }
-.reserve-frame {
-  display: block;
-  width: 100%;
-  height: 760px;
-  margin: 20px auto 0;
-  border: 0;
-  border-radius: 12px;
-  background: #fff;
+/* ---------- Web予約 ---------- */
+.reserve-card { padding: 28px 20px 24px; }
+.reserve-card .reserve-lead {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
 }
-.reserve-card .reserve-alt {
-  margin-top: 16px;
+/* 予約前の確認事項 */
+.before-book {
+  max-width: 640px;
+  margin: 16px auto 0;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--orange-soft);
+  text-align: left;
+}
+.before-book h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: var(--orange-dark);
+}
+.before-book ul {
+  margin: 0;
+  padding-left: 1.2em;
   font-size: 14px;
+  line-height: 1.7;
+  color: var(--text);
 }
-.reserve-card .btn { margin: 8px 0 12px; }
-
-/* event picker */
+.before-book li + li { margin-top: 4px; }
+.before-book strong { color: var(--orange-dark); overflow-wrap: anywhere; }
+.before-book-more {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 6px 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+/* イベント選択 */
+.reserve-card .picker-title {
+  margin-top: 24px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+}
+.reserve-card .picker-hint {
+  margin-top: 10px;
+  font-size: 13px;
+}
 .event-picker {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
   max-width: 860px;
-  margin: 20px auto 0;
-  padding: 0 8px;
+  margin: 12px auto 0;
 }
 .event-btn {
   display: flex;
@@ -438,32 +504,48 @@ section { padding: 32px 0; }
   line-height: 1.4;
   text-align: center;
   text-decoration: none;
-  transition: border-color .15s, background .15s, color .15s;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color .15s, background .15s, transform .1s;
 }
 .event-btn small { font-weight: 500; font-size: 13px; }
 .event-ico { color: var(--blue); flex-shrink: 0; margin-bottom: 2px; }
-.event-btn.is-active .event-ico { color: #fff; }
 .event-icos { display: flex; gap: 6px; }
 .event-ico .ico-cut { stroke: #fff; }
-.event-btn.is-active .event-ico .ico-cut { stroke: var(--blue); }
 .event-btn:hover { border-color: var(--blue); }
-.event-btn.is-active {
-  border-color: var(--blue);
-  background: var(--blue);
-  color: #fff;
-}
+.event-btn:active { border-color: var(--blue); background: var(--blue-soft); transform: scale(.98); }
 .event-btn-none { background: var(--bg-soft); }
-.event-current {
-  margin-top: 14px;
-  font-size: 14px;
-  color: var(--muted);
+/* 全イベントの埋め込みフォーム（パソコンのみ） */
+.reserve-frame {
+  display: block;
+  width: 100%;
+  height: 760px;
+  margin: 20px auto 0;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
 }
-.event-current span { color: var(--blue); font-weight: 700; }
+.reserve-card .reserve-alt {
+  margin-top: 16px;
+  font-size: 14px;
+}
+.reserve-card .btn { margin: 8px 0 0; }
+.member-row {
+  max-width: 640px;
+  margin: 24px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.reserve-card .member-row p { font-size: 14px; }
 @media (max-width: 768px) {
+  .reserve-card { padding: 24px 16px 20px; }
   .event-picker { grid-template-columns: repeat(2, 1fr); }
+  .reserve-frame { display: none; }
+  .reserve-card .btn { display: flex; width: 100%; }
 }
 @media (max-width: 400px) {
-  .event-btn { font-size: 14px; padding: 8px 10px; }
+  .reserve-card { padding: 20px 12px; }
+  .before-book { padding: 14px 14px; }
+  .event-btn { font-size: 14px; padding: 8px 8px; }
 }
 
 /* info list */
@@ -616,6 +698,57 @@ footer {
   margin-top: 48px;
 }
 footer a { color: #fff; }
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 8px;
+  margin: 0 0 8px;
+}
+.footer-links a {
+  display: inline-block;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+/* ---------- スマホ：画面下に固定する予約ボタン ---------- */
+.sp-bar { display: none; }
+@media (max-width: 768px) {
+  body { padding-bottom: 84px; }
+  .sp-bar {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, .94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -6px 20px rgba(20, 40, 80, .08);
+    transform: translateY(110%);
+    visibility: hidden;
+    transition: transform .25s ease, visibility 0s linear .25s;
+  }
+  .sp-bar.is-shown {
+    transform: none;
+    visibility: visible;
+    transition: transform .25s ease, visibility 0s;
+  }
+  .sp-bar .btn {
+    display: flex;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 14px 16px;
+    border-radius: 999px;
+    font-size: 16px;
+    box-shadow: none;
+  }
+  footer { margin-top: 32px; }
+}
 
 /* ---------- fade-in ---------- */
 .fade {
@@ -631,9 +764,10 @@ footer a { color: #fff; }
 .hero .fade:nth-child(3) { transition-delay: .2s; }
 .hero .fade:nth-child(4) { transition-delay: .3s; }
 .hero .fade:nth-child(5) { transition-delay: .4s; }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* スマホでは演出なしで最初から表示（ジャンプ直後に薄く見えるのを防ぐ） */
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
   .fade { opacity: 1; transform: none; transition: none; }
-  html { scroll-behavior: auto; }
 }
 
 /* ---------- FAQページ ---------- */

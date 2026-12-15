@@ -17,17 +17,22 @@
 <header>
   <div class="wrap wrap-wide">
     <a href="index.html" class="logo"><span class="logo-mark">P</span><span class="logo-text">矢田南パーキング</span></a>
-    <nav class="nav" aria-label="サイト内メニュー">
-      <a href="index.html#booking">予約方法</a>
+    <nav class="nav" id="site-nav" aria-label="サイト内メニュー">
+      <a href="index.html#reserve">Web予約</a>
       <a href="index.html#flow">ご利用の流れ</a>
       <a href="index.html#info">駐車場のご案内</a>
       <a href="index.html#notes">注意事項</a>
       <a href="faq.html" aria-current="page">よくある質問</a>
       <a href="index.html#contact">お問い合わせ</a>
+      <a class="nav-login" href="https://select-type.com/member/login/?mi=FsIJSVsOKxo">会員登録 / ログイン</a>
     </nav>
     <div class="header-actions">
       <a class="header-reserve" href="index.html#reserve">Web予約</a>
       <a class="header-login" href="https://select-type.com/member/login/?mi=FsIJSVsOKxo" target="_blank" rel="noopener">会員登録 / ログイン</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-bars" aria-hidden="true"></span>
+        <span class="menu-label">メニュー</span>
+      </button>
     </div>
   </div>
 </header>
@@ -325,12 +330,10 @@
 
 <footer>
   <div class="wrap">
-    <p>
+    <p class="footer-links">
       <a href="index.html">トップページ</a>
-      ／
       <a href="https://lin.ee/C5SuQa9" target="_blank" rel="noopener">公式LINE</a>
-      ／
-      <a href="https://select-type.com/member/login/?mi=FsIJSVsOKxo" target="_blank" rel="noopener">会員登録・ログイン</a>
+      <a href="https://select-type.com/member/login/?mi=FsIJSVsOKxo">会員登録・ログイン</a>
     </p>
     <p>&copy; 矢田南パーキング</p>
   </div>
@@ -383,5 +386,11 @@
     window.addEventListener('hashchange', updateActive);
   })();
 </script>
+<!-- スマホ用：画面下に固定する予約ボタン -->
+<div class="sp-bar">
+  <a class="btn btn-accent" href="index.html#reserve">イベントを選んで予約する</a>
+</div>
+
+<script src="js/site.js"></script>
 </body>
 </html>

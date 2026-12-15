@@ -17,17 +17,22 @@
 <header>
   <div class="wrap wrap-wide">
     <a href="#" class="logo"><span class="logo-mark">P</span><span class="logo-text">矢田南パーキング</span></a>
-    <nav class="nav" aria-label="ページ内メニュー">
-      <a href="#booking">予約方法</a>
+    <nav class="nav" id="site-nav" aria-label="ページ内メニュー">
+      <a href="#reserve">Web予約</a>
       <a href="#flow">ご利用の流れ</a>
       <a href="#info">駐車場のご案内</a>
       <a href="#notes">注意事項</a>
       <a href="faq.html">よくある質問</a>
       <a href="#contact">お問い合わせ</a>
+      <a class="nav-login" href="https://select-type.com/member/login/?mi=FsIJSVsOKxo">会員登録 / ログイン</a>
     </nav>
     <div class="header-actions">
       <a class="header-reserve" href="#reserve">Web予約</a>
       <a class="header-login" href="https://select-type.com/member/login/?mi=FsIJSVsOKxo" target="_blank" rel="noopener">会員登録 / ログイン</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-bars" aria-hidden="true"></span>
+        <span class="menu-label">メニュー</span>
+      </button>
     </div>
   </div>
 </header>
@@ -46,7 +51,7 @@
       <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7l-2 5v5zM5 12h14"/><circle cx="8" cy="17" r="1.5"/><circle cx="16" cy="17" r="1.5"/></svg>収容台数 50台</li>
       <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>事前予約で確実に停められる</li>
     </ul>
-    <div class="hero-actions fade">
+    <div class="hero-actions fade" data-hide-bar>
       <a class="btn btn-accent" href="#reserve">今すぐ予約する</a>
       <span class="hero-note">会員登録なし（ゲスト予約）でも今すぐ予約できます</span>
     </div>
@@ -62,29 +67,51 @@
 
 <main>
 
-  <!-- Booking options -->
-  <section id="booking">
-    <div class="wrap">
+  <!-- Reservation -->
+  <section id="reserve">
+    <div class="wrap wrap-wide">
       <div class="section-title fade">
-        <span class="en">BOOKING</span>
-        <h2>予約方法を選ぶ</h2>
+        <span class="en">RESERVE</span>
+        <h2>Web予約</h2>
       </div>
-      <div class="options">
-        <div class="card highlight fade">
-          <div class="icon" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-          </div>
-          <h3>会員登録なしで予約</h3>
-          <p>登録不要。このページの予約フォームから、すぐにお申し込みいただけます。</p>
-          <a class="btn btn-accent" href="#reserve">予約フォームへ</a>
+      <div class="card reserve-card fade">
+        <p class="reserve-lead">会員登録なしで今すぐ予約できます。</p>
+
+        <div class="before-book">
+          <h3>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 1 21h22L12 2zm-1 7h2v6h-2V9zm0 8h2v2h-2v-2z"/></svg>
+            ご予約の前にご確認ください
+          </h3>
+          <ul>
+            <li>大きめのお車（アルファード等）は、空車表示でも<strong>お受けできない場合があります</strong>。</li>
+            <li>レンタカーの方は、<strong>サイズ区分（クラス）を車種欄にご記入</strong>ください。</li>
+            <li>確定メールは <strong>no-reply@select-type.com</strong> から届きます。</li>
+            <li>Web予約・キャンセルは<strong>前日23:30まで</strong>です。</li>
+          </ul>
+          <a class="before-book-more" href="#notes">詳しい注意事項を見る</a>
         </div>
-        <div class="card fade">
-          <div class="icon" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
-          </div>
-          <h3>会員登録 / ログイン</h3>
-          <p>お名前や連絡先の入力が省略でき、予約の確認・キャンセルもスムーズに。</p>
-          <a class="btn btn-primary" href="https://select-type.com/member/login/?mi=FsIJSVsOKxo" target="_blank" rel="noopener">会員登録 / ログイン</a>
+
+        <p class="picker-title">ご利用日のイベントを選んでください</p>
+        <!-- イベント名は時期により変わります。ボタンの文字だけ書き換えればOK（リンクのc_idは固定） -->
+        <div class="event-picker" role="group" aria-label="イベントを選ぶ" data-hide-bar>
+          <a class="event-btn" href="https://select-type.com/rsv/?id=v46VUbjLdKI&c_id=422276"><span class="event-icos"><svg class="event-ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg><svg class="event-ico" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="5" y="4.5" width="3.2" height="7" rx="1.6"/><rect x="8.6" y="3.5" width="3.2" height="8" rx="1.6"/><rect x="12.2" y="3.5" width="3.2" height="8" rx="1.6"/><rect x="15.8" y="4.5" width="3.2" height="7" rx="1.6"/><rect x="5" y="9.5" width="14" height="8.5" rx="3"/><rect x="7" y="19" width="10" height="3" rx="1"/></g><path class="ico-cut" fill="none" stroke-width="1.6" stroke-linecap="round" d="M6 13.5h7.5"/></svg></span>コンサート&amp;RIZIN</a>
+          <a class="event-btn" href="https://select-type.com/rsv/?id=v46VUbjLdKI&c_id=416324"><svg class="event-ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.5 4.2a12 12 0 0 1 0 15.6M16.5 4.2a12 12 0 0 0 0 15.6"/></svg>プロ野球</a>
+          <a class="event-btn" href="https://select-type.com/rsv/?id=v46VUbjLdKI&c_id=416354"><svg class="event-ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="4" r="2"/><path d="M5 21l4-6 3 2 1 4M8 11l3-4 4 2 3 3M11 7l-1 5 3 3"/></svg>マラソン</a>
+          <a class="event-btn" href="https://select-type.com/rsv/?id=v46VUbjLdKI&c_id=433658"><svg class="event-ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="10" r="1.8"/><circle cx="9.5" cy="5.5" r="1.8"/><circle cx="14.5" cy="5.5" r="1.8"/><circle cx="18.5" cy="10" r="1.8"/><path d="M12 11c-3 0-6 4.5-6 7a2.5 2.5 0 0 0 3.5 2.3c1.6-.7 3.4-.7 5 0A2.5 2.5 0 0 0 18 18c0-2.5-3-7-6-7z"/></svg>わんにゃんドーム2027</a>
+          <a class="event-btn" href="https://select-type.com/rsv/?id=v46VUbjLdKI&c_id=417049"><svg class="event-ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 3.5l3 2 3-2M9 20.5l3-2 3 2"/></svg>冬スポ</a>
+          <a class="event-btn event-btn-none" href="https://select-type.com/rsv/?id=v46VUbjLdKI&c_id=424181"><svg class="event-ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9.5 17V7h3.5a3 3 0 0 1 0 6H9.5"/></svg>イベントなしの日<small>（回数券ご利用可）</small></a>
+        </div>
+        <p class="picker-hint">ボタンを押すと予約カレンダーに進みます。</p>
+
+        <!-- 全イベントの予約フォーム埋め込み：スマホでは指が引っかかるため、パソコンのみ表示（CSSで制御） -->
+        <iframe id="reserve-frame" class="reserve-frame" src="https://select-type.com/rsv/?id=v46VUbjLdKI&w_flg=1" title="矢田南パーキング 予約フォーム" loading="lazy"></iframe>
+
+        <p class="reserve-alt">どれを選べばよいか分からない場合は、すべてのイベントから探せる予約フォームを開いてください。</p>
+        <a id="reserve-all" class="btn btn-ghost" href="https://select-type.com/rsv/?id=v46VUbjLdKI">すべてのイベントから探す</a>
+
+        <div class="member-row">
+          <p>会員登録すると、お名前や連絡先の入力が省略でき、予約の確認・キャンセルもスムーズになります。</p>
+          <a class="btn btn-primary" href="https://select-type.com/member/login/?mi=FsIJSVsOKxo">会員登録 / ログイン</a>
         </div>
       </div>
     </div>
@@ -114,36 +141,7 @@
           <span class="step-num">STEP 3</span>
           <h3>当日 入庫＆お支払い</h3>
           <p>現地の<strong>赤い看板</strong>を目印にお越しください。係員に<strong>QRコードを提示</strong>し、<strong>現金</strong>でご精算いただきます。<br>一度入庫いただいた後の途中出庫・再入庫はできません。</p>
-          <figure class="step-photo">
-            <img src="images/sign.jpg" alt="赤い「P ドーム50台」の看板">
-            <figcaption>この赤い看板が目印です</figcaption>
-          </figure>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Reservation (wide) -->
-  <section id="reserve">
-    <div class="wrap wrap-wide">
-      <div class="section-title fade">
-        <span class="en">RESERVE</span>
-        <h2>予約フォーム</h2>
-      </div>
-      <div class="card reserve-card fade">
-        <p>会員登録なしでご予約いただけます。<br><strong>ご利用日のイベントを選んでください。</strong><br><small>ボタンを押すと、予約ページが別タブで開きます。</small></p>
-        <!-- イベント名は時期により変わります。ボタンの文字だけ書き換えればOK（リンクのc_idは固定） -->
-        <div class="event-picker" role="group" aria-label="イベントを選ぶ">
-          <a class="event-btn" href="https://select-type.com/rsv/?id=v46VUbjLdKI&c_id=422276" target="_blank" rel="noopener"><span class="event-icos"><svg class="event-ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg><svg class="event-ico" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="5" y="4.5" width="3.2" height="7" rx="1.6"/><rect x="8.6" y="3.5" width="3.2" height="8" rx="1.6"/><rect x="12.2" y="3.5" width="3.2" height="8" rx="1.6"/><rect x="15.8" y="4.5" width="3.2" height="7" rx="1.6"/><rect x="5" y="9.5" width="14" height="8.5" rx="3"/><rect x="7" y="19" width="10" height="3" rx="1"/></g><path class="ico-cut" fill="none" stroke-width="1.6" stroke-linecap="round" d="M6 13.5h7.5"/></svg></span>コンサート&amp;RIZIN</a>
-          <a class="event-btn" href="https://select-type.com/rsv/?id=v46VUbjLdKI&c_id=416324" target="_blank" rel="noopener"><svg class="event-ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.5 4.2a12 12 0 0 1 0 15.6M16.5 4.2a12 12 0 0 0 0 15.6"/></svg>プロ野球</a>
-          <a class="event-btn" href="https://select-type.com/rsv/?id=v46VUbjLdKI&c_id=416354" target="_blank" rel="noopener"><svg class="event-ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="4" r="2"/><path d="M5 21l4-6 3 2 1 4M8 11l3-4 4 2 3 3M11 7l-1 5 3 3"/></svg>マラソン</a>
-          <a class="event-btn" href="https://select-type.com/rsv/?id=v46VUbjLdKI&c_id=433658" target="_blank" rel="noopener"><svg class="event-ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="10" r="1.8"/><circle cx="9.5" cy="5.5" r="1.8"/><circle cx="14.5" cy="5.5" r="1.8"/><circle cx="18.5" cy="10" r="1.8"/><path d="M12 11c-3 0-6 4.5-6 7a2.5 2.5 0 0 0 3.5 2.3c1.6-.7 3.4-.7 5 0A2.5 2.5 0 0 0 18 18c0-2.5-3-7-6-7z"/></svg>わんにゃんドーム2027</a>
-          <a class="event-btn" href="https://select-type.com/rsv/?id=v46VUbjLdKI&c_id=417049" target="_blank" rel="noopener"><svg class="event-ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 3.5l3 2 3-2M9 20.5l3-2 3 2"/></svg>冬スポ</a>
-          <a class="event-btn event-btn-none" href="https://select-type.com/rsv/?id=v46VUbjLdKI&c_id=424181" target="_blank" rel="noopener"><svg class="event-ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9.5 17V7h3.5a3 3 0 0 1 0 6H9.5"/></svg>イベントなしの日<small>（回数券ご利用可）</small></a>
-        </div>
-        <iframe id="reserve-frame" class="reserve-frame" src="https://select-type.com/rsv/?id=v46VUbjLdKI&w_flg=1" title="矢田南パーキング 予約フォーム" loading="lazy"></iframe>
-        <p class="reserve-alt">どれを選べばよいか分からない場合は、すべてのイベントから探せる予約フォームを開いてください。</p>
-        <a id="reserve-newtab" class="btn btn-primary" href="https://select-type.com/rsv/?id=v46VUbjLdKI" target="_blank" rel="noopener">予約フォームを別タブで開く</a>
       </div>
     </div>
   </section>
@@ -283,36 +281,20 @@
 
 <footer>
   <div class="wrap">
-    <p>
+    <p class="footer-links">
       <a href="faq.html">よくある質問</a>
-      ／
       <a href="https://lin.ee/C5SuQa9" target="_blank" rel="noopener">公式LINE</a>
-      ／
-      <a href="https://select-type.com/member/login/?mi=FsIJSVsOKxo" target="_blank" rel="noopener">会員登録・ログイン</a>
+      <a href="https://select-type.com/member/login/?mi=FsIJSVsOKxo">会員登録・ログイン</a>
     </p>
     <p>&copy; 矢田南パーキング</p>
   </div>
 </footer>
 
-<script>
-  // スクロールに合わせてフェードイン
-  (function () {
-    var els = document.querySelectorAll('.fade');
-    if (!('IntersectionObserver' in window)) {
-      els.forEach(function (el) { el.classList.add('is-visible'); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    els.forEach(function (el) { io.observe(el); });
-  })();
+<!-- スマホ用：画面下に固定する予約ボタン -->
+<div class="sp-bar">
+  <a class="btn btn-accent" href="#reserve">イベントを選んで予約する</a>
+</div>
 
-</script>
+<script src="js/site.js"></script>
 </body>
 </html>
